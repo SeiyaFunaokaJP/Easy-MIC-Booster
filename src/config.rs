@@ -179,6 +179,9 @@ pub struct Sound {
     pub noise_suppression: bool,
     pub suppression_strength: f32,
     pub suppression_method: NoiseMethod,
+    pub compressor: bool,
+    /// 0..1: how hard the compressor works.
+    pub compressor_amount: f32,
 }
 
 impl Default for Sound {
@@ -191,6 +194,8 @@ impl Default for Sound {
             noise_suppression: false,
             suppression_strength: 1.0,
             suppression_method: NoiseMethod::default(),
+            compressor: false,
+            compressor_amount: 0.5,
         }
     }
 }
@@ -213,6 +218,8 @@ impl Sound {
             && self.noise_suppression == other.noise_suppression
             && close(self.suppression_strength, other.suppression_strength)
             && self.suppression_method == other.suppression_method
+            && self.compressor == other.compressor
+            && (self.compressor_amount - other.compressor_amount).abs() < 0.005
             && (self.mode == EqMode::Simple
                 || (self.bands.len() == other.bands.len()
                     && self.bands.iter().zip(&other.bands).all(|(a, b)| {
@@ -290,6 +297,8 @@ pub struct Preset {
     pub noise_suppression: Option<bool>,
     pub suppression_strength: Option<f32>,
     pub suppression_method: Option<NoiseMethod>,
+    pub compressor: Option<bool>,
+    pub compressor_amount: Option<f32>,
     // v1.x view settings, kept so the files stay readable by v1.x.
     pub min_freq: f64,
     pub max_freq: f64,
@@ -308,6 +317,8 @@ impl Default for Preset {
             noise_suppression: None,
             suppression_strength: None,
             suppression_method: None,
+            compressor: None,
+            compressor_amount: None,
             min_freq: 20.0,
             max_freq: 20_000.0,
             unlock_limit: false,
@@ -327,6 +338,8 @@ impl Preset {
             noise_suppression: Some(sound.noise_suppression),
             suppression_strength: Some(sound.suppression_strength),
             suppression_method: Some(sound.suppression_method),
+            compressor: Some(sound.compressor),
+            compressor_amount: Some(sound.compressor_amount),
             ..Default::default()
         }
     }
@@ -363,6 +376,8 @@ impl Preset {
             suppression_method: self
                 .suppression_method
                 .unwrap_or(current.suppression_method),
+            compressor: self.compressor.unwrap_or(current.compressor),
+            compressor_amount: self.compressor_amount.unwrap_or(current.compressor_amount),
         }
     }
 }
@@ -636,6 +651,13 @@ mod tests {
         assert_eq!(s.mode, EqMode::Simple);
         assert_eq!(s.gain_db, 12.5);
         assert_eq!(s.noise_gate_db, -45.0);
+        // Presets from before the compressor leave it as it is.
+        assert!(!s.compressor);
+        let on = Sound {
+            compressor: true,
+            ..Sound::default()
+        };
+        assert!(p.to_sound(&on).compressor);
     }
 
     #[test]
@@ -653,6 +675,8 @@ mod tests {
             noise_suppression: true,
             suppression_strength: 0.8,
             suppression_method: NoiseMethod::Light,
+            compressor: true,
+            compressor_amount: 0.7,
         };
         let p = Preset::from_sound("x", &sound);
         let back: Preset = serde_json::from_str(&serde_json::to_string(&p).unwrap()).unwrap();

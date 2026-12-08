@@ -11,7 +11,7 @@ has_toc: false
 Amplificación de la ganancia del micrófono y procesamiento de audio de alta calidad para Windows.
 {: .fs-6 .fw-300 }
 
-Captura su micrófono, lo limpia y lo amplifica (supresión de ruido, ecualizador, ganancia, puerta de ruido y limitador) y envía el resultado a un dispositivo de audio virtual como VB-CABLE, de modo que todas las aplicaciones reciban la voz procesada.
+Captura su micrófono, lo limpia y lo amplifica (supresión de ruido, ecualizador, ganancia, puerta de ruido, compresor y limitador) y envía el resultado a un dispositivo de audio virtual como VB-CABLE, de modo que todas las aplicaciones reciban la voz procesada.
 
 [Comenzar](user-guide){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
 [Descargar](https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/releases/latest){: .btn .fs-5 .mb-4 .mb-md-0 .mr-2 }
@@ -27,6 +27,7 @@ Captura su micrófono, lo limpia y lo amplifica (supresión de ruido, ecualizado
 - **Supresión de ruido** -- elimina ventiladores, tecleo y ruido ambiente incluso mientras habla; elija Ligero, Estándar (RNNoise) o Alta calidad (DeepFilterNet3)
 - **Ecualizador paramétrico** -- moldee su tono sobre un gráfico de espectro en tiempo real
 - **Puerta de ruido** -- silencia el micrófono entre frases para que las pausas queden totalmente en silencio
+- **Compresor** -- iguala el volumen: sube las partes débiles y atenúa las fuertes
 - **Limitador** -- mantiene los picos por debajo de un techo para que los sonidos fuertes repentinos nunca saturen
 - **Preajustes y perfiles de dispositivos** -- cambie de sonido y de pareja micrófono/salida con un solo clic
 - **Control desde la bandeja** -- sigue funcionando en el área de notificación; el boost, los preajustes y los dispositivos están a un clic derecho
@@ -41,7 +42,7 @@ Micrófono
 Captura (WASAPI en Windows)
     │
     ▼
-Supresión de ruido → Ecualizador → Ganancia → Puerta de ruido → Limitador
+Supresión de ruido → Ecualizador → Ganancia → Puerta de ruido → Compresor → Limitador
     │
     ▼
 Dispositivo de audio virtual (p. ej., CABLE Input)

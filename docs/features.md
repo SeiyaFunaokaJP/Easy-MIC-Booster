@@ -25,6 +25,7 @@ nav_order: 3
 | **Sound** | Gain, Simple / Equalizer mode and the EQ graph with a live spectrum |
 | **Noise Suppression** | On/off, method and strength |
 | **Noise Gate** | On/off and the threshold |
+| **Compressor** | On/off and the strength |
 
 **BOOST ON** turns the gain and the EQ on or off. While it is off the microphone passes through at its original level; noise suppression and the noise gate keep working as set.
 
@@ -33,7 +34,7 @@ nav_order: 3
 Audio passes through the effects in this order:
 
 ```
-Input → Noise Suppression → Equalizer → Gain → Noise Gate → Limiter → Output
+Input → Noise Suppression → Equalizer → Gain → Noise Gate → Compressor → Limiter → Output
 ```
 
 The chain runs internally at 48 kHz mono — the format the noise suppressors expect — so input
@@ -106,13 +107,21 @@ Mutes the microphone while its level stays below a threshold, so the gaps betwee
 - Turn it on with the toggle, then **drag the marker** on the meter to just above your background noise (or click where it should go).
 - The meter shows the level after gain; the badge reads **Passing** while you are heard and **Muted** while the gate is closed.
 
+## Compressor
+
+Evens out your voice: quiet words get louder and loud ones softer, so listeners don't have to keep adjusting their volume.
+
+- Turn it on with the toggle and set the **Strength**. The higher the strength, the more even the level.
+- **Reduction** shows how much the loud parts are being turned down.
+- The compressor runs after the noise gate, so it doesn't boost background noise that the gate has muted.
+
 ## Limiter
 
 Always on at the end of the chain. It holds the output peaks under the **Output ceiling** (Settings, default −1.0 dBFS), so a sudden loud sound never clips. While it is reducing the level, the output meter turns red and *Limiter: −x dB* appears under it.
 
 ## Presets
 
-A preset stores the gain, the mode and EQ points, noise suppression (on/off, method, strength) and the noise gate.
+A preset stores the gain, the mode and EQ points, noise suppression (on/off, method, strength), the noise gate and the compressor.
 
 | Action | How |
 |:-------|:----|

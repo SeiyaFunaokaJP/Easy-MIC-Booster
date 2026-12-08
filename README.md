@@ -1,7 +1,7 @@
 # Easy MIC Booster
 
 System-level microphone gain and high-quality audio processing for Windows (Linux and macOS: experimental).
-Captures microphone input (WASAPI on Windows, ALSA/PipeWire on Linux, CoreAudio on macOS), applies a DSP chain — Noise Suppression, Equalizer, Noise Gate, Limiter — and routes the result to a virtual audio device such as VB-CABLE.
+Captures microphone input (WASAPI on Windows, ALSA/PipeWire on Linux, CoreAudio on macOS), applies a DSP chain — Noise Suppression, Equalizer, Noise Gate, Compressor, Limiter — and routes the result to a virtual audio device such as VB-CABLE.
 
 **[Download](https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/releases/latest)** | **[Documentation](https://seiyafunaokajp.github.io/Easy-MIC-Booster/)**
 
@@ -15,6 +15,7 @@ Captures microphone input (WASAPI on Windows, ALSA/PipeWire on Linux, CoreAudio 
 | Noise Suppression | Removes fans, keystrokes, and other background noise even while you speak; choose Light (spectral), Standard (RNNoise) or High quality (DeepFilterNet3), all built in |
 | Noise Gate | Suppresses ambient noise, keyboard sounds, and breath |
 | Equalizer | Multi-band EQ for tailoring vocal tone |
+| Compressor | Evens out your voice: quiet words get louder and loud ones softer |
 | Limiter | Prevents clipping at high gain settings |
 | Virtual device routing | Sends processed audio to VB-CABLE or any virtual input |
 | Presets & device profiles | Built-in and user presets (unsaved changes are shown, never silently lost); input/output pairs saved as profiles |

@@ -11,7 +11,7 @@ has_toc: false
 Amplification du gain du microphone et traitement audio de haute qualité pour Windows.
 {: .fs-6 .fw-300 }
 
-Easy MIC Booster capte votre microphone, le nettoie et l'amplifie (suppression de bruit, égaliseur, gain, noise gate et limiteur), puis envoie le résultat vers un périphérique audio virtuel comme VB-CABLE : toutes vos applications entendent ainsi la voix traitée.
+Easy MIC Booster capte votre microphone, le nettoie et l'amplifie (suppression de bruit, égaliseur, gain, noise gate, compresseur et limiteur), puis envoie le résultat vers un périphérique audio virtuel comme VB-CABLE : toutes vos applications entendent ainsi la voix traitée.
 
 [Commencer](user-guide){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
 [Télécharger](https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/releases/latest){: .btn .fs-5 .mb-4 .mb-md-0 .mr-2 }
@@ -27,6 +27,7 @@ Easy MIC Booster capte votre microphone, le nettoie et l'amplifie (suppression d
 - **Suppression de bruit** -- supprime ventilateurs, frappes au clavier et bruits de la pièce, même pendant que vous parlez ; au choix Léger, Standard (RNNoise) ou Haute qualité (DeepFilterNet3)
 - **Égaliseur paramétrique** -- façonnez votre timbre sur un graphe affichant le spectre en direct
 - **Noise gate** -- coupe le micro entre les phrases pour des silences parfaitement nets
+- **Compresseur** -- uniformise le volume : renforce les passages faibles et atténue les passages forts
 - **Limiteur** -- maintient les crêtes sous un plafond pour qu'un son fort et soudain ne sature jamais
 - **Préréglages et profils de périphériques** -- changez de son et de couple micro/sortie en un clic
 - **Contrôle depuis la zone de notification** -- l'application reste active dans la zone de notification ; boost, préréglages et périphériques sont à un clic droit
@@ -41,7 +42,7 @@ Microphone
 Capture (WASAPI sous Windows)
     │
     ▼
-Suppression de bruit → Égaliseur → Gain → Noise gate → Limiteur
+Suppression de bruit → Égaliseur → Gain → Noise gate → Compresseur → Limiteur
     │
     ▼
 Périphérique audio virtuel (ex. CABLE Input)

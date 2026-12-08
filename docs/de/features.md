@@ -26,6 +26,7 @@ nav_order: 2
 | **Klang** | Verstärkung, Modus Einfach / Equalizer und das EQ-Diagramm mit Live-Spektrum |
 | **Rauschunterdrückung** | Ein/Aus, Methode und Stärke |
 | **Noise Gate** | Ein/Aus und der Schwellenwert |
+| **Kompressor** | Ein/Aus und die Stärke |
 
 **BOOST ON** schaltet Verstärkung und EQ ein oder aus. Solange es aus ist, wird das Mikrofon mit seinem ursprünglichen Pegel durchgeleitet; Rauschunterdrückung und Noise Gate arbeiten weiter wie eingestellt.
 
@@ -34,7 +35,7 @@ nav_order: 2
 Das Audiosignal durchläuft die Effekte in dieser Reihenfolge:
 
 ```
-Eingang → Rauschunterdrückung → Equalizer → Verstärkung → Noise Gate → Limiter → Ausgang
+Eingang → Rauschunterdrückung → Equalizer → Verstärkung → Noise Gate → Kompressor → Limiter → Ausgang
 ```
 
 Die Kette arbeitet intern mit 48 kHz mono – dem Format, das die Rauschunterdrücker erwarten –,
@@ -107,13 +108,21 @@ Schaltet das Mikrofon stumm, solange sein Pegel unter einem Schwellenwert bleibt
 - Schalten Sie es mit dem Schalter ein und **ziehen Sie dann die Markierung** auf der Anzeige knapp über Ihr Hintergrundrauschen (oder klicken Sie an die gewünschte Stelle).
 - Die Anzeige zeigt den Pegel nach der Verstärkung; das Abzeichen zeigt **Durchlass**, während Sie zu hören sind, und **Stumm**, während das Gate geschlossen ist.
 
+## Kompressor {#compressor}
+
+Gleicht die Lautstärke Ihrer Stimme aus: Leise Passagen werden lauter und laute leiser, sodass Ihre Zuhörer die Lautstärke nicht ständig nachregeln müssen.
+
+- Schalten Sie ihn mit dem Schalter ein und stellen Sie die **Stärke** ein. Je höher die Stärke, desto gleichmäßiger wird der Pegel.
+- **Pegelreduktion** zeigt, wie stark die lauten Passagen abgesenkt werden.
+- Der Kompressor arbeitet nach dem Noise Gate und hebt daher kein Hintergrundrauschen an, das das Gate stummgeschaltet hat.
+
 ## Limiter {#limiter}
 
 Immer aktiv am Ende der Kette. Er hält die Ausgangsspitzen unter der **Ausgangsobergrenze** (Einstellungen, Standard −1.0 dBFS), damit ein plötzliches lautes Geräusch nie übersteuert. Während er den Pegel absenkt, wird die Ausgangsanzeige rot und darunter erscheint *Limiter: −x dB*.
 
 ## Presets {#presets}
 
-Ein Preset speichert die Verstärkung, den Modus und die EQ-Punkte, die Rauschunterdrückung (Ein/Aus, Methode, Stärke) und das Noise Gate.
+Ein Preset speichert die Verstärkung, den Modus und die EQ-Punkte, die Rauschunterdrückung (Ein/Aus, Methode, Stärke), das Noise Gate und den Kompressor.
 
 | Aktion | Vorgehen |
 |:-------|:---------|
