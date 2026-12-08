@@ -98,7 +98,7 @@ impl NoiseGate {
 
 /// Voice compressor driven by a single amount (0..1): more amount means a
 /// lower threshold, a higher ratio and more make-up gain, so quiet words come
-/// up and loud ones come down. Soft knee; the limiter after it catches the
+/// up to the level of loud ones. Soft knee; the limiter after it catches the
 /// attack overshoot.
 pub struct Compressor {
     /// Smoothed gain reduction in dB (≥ 0).
@@ -128,9 +128,10 @@ impl Compressor {
         let threshold = -12.0 - 18.0 * a;
         let ratio = 1.5 + 6.5 * a;
         let slope = 1.0 - 1.0 / ratio;
-        // Half of what a full-scale signal loses: speech ends up about as
-        // loud as before, with the quiet parts lifted.
-        (threshold, slope, -threshold * slope * 0.5)
+        // All of what a full-scale signal loses: the loudest speech stays
+        // where it was and everything quieter comes up towards it. With only
+        // half of it, speech kept its loudness and the effect was hard to hear.
+        (threshold, slope, -threshold * slope)
     }
 
     /// `amount` is `None` while the compressor is off. Returns the deepest
@@ -302,9 +303,13 @@ mod tests {
         let (quiet, loud) = (db_to_lin(-36.0), db_to_lin(-6.0));
         let range = compressed_db(loud, 0.5) - compressed_db(quiet, 0.5);
         assert!(range < 20.0, "{range}");
-        // Quiet speech comes up, loud speech comes down.
-        assert!(compressed_db(quiet, 0.5) > -36.0 + 3.0);
-        assert!(compressed_db(loud, 0.5) < -6.0);
+        // Quiet speech comes up clearly; full scale stays where it was.
+        assert!(compressed_db(quiet, 0.5) > -36.0 + 12.0);
+        for amount in [0.0, 0.5, 1.0] {
+            let full = compressed_db(1.0, amount);
+            // The detector follows the waveform, so a sine reads a little low.
+            assert!(full.abs() < 1.5, "{amount}: {full}");
+        }
         // More amount, narrower range.
         let range_max = compressed_db(loud, 1.0) - compressed_db(quiet, 1.0);
         assert!(range_max < range, "{range_max} vs {range}");
