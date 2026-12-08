@@ -151,7 +151,7 @@ cargo install --locked cargo-about
 
 ## Dokumentationsseite {#documentation-site}
 
-Diese Seite wird mit [Jekyll](https://jekyllrb.com/) und dem Remote-Theme [just-the-docs](https://just-the-docs.com/) erstellt. GitHub Pages rendert sie direkt aus dem Verzeichnis `docs/` im Branch `master`.
+Diese Seite wird mit [Jekyll](https://jekyllrb.com/) und dem Remote-Theme [just-the-docs](https://just-the-docs.com/) erstellt. GitHub Pages rendert sie direkt aus dem Verzeichnis `docs/` im Branch `main`.
 
 ### Lokale Vorschau {#local-preview}
 
@@ -192,9 +192,9 @@ im selben Abschnitt bleibt.
 
 ## Mitwirken {#contributing}
 
-Den Entwicklungsablauf (Forks, Pull Requests usw.) beschreibt [CONTRIBUTING.md](https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/blob/master/CONTRIBUTING.md).
+Den Entwicklungsablauf (Forks, Pull Requests usw.) beschreibt [CONTRIBUTING.md](https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/blob/main/CONTRIBUTING.md).
 
 ## Lizenz {#license}
 
-Doppelt lizenziert unter der [MIT License](https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/blob/master/LICENSE-MIT) oder der
-[Apache License, Version 2.0](https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/blob/master/LICENSE-APACHE), nach Ihrer Wahl.
+Doppelt lizenziert unter der [MIT License](https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/blob/main/LICENSE-MIT) oder der
+[Apache License, Version 2.0](https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/blob/main/LICENSE-APACHE), nach Ihrer Wahl.
