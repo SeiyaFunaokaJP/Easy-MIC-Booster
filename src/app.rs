@@ -72,6 +72,7 @@ struct Meters {
     vad: f32,
     gate_db: f32,
     gate_open: bool,
+    compressor_db: f32,
 }
 
 impl Meters {
@@ -104,6 +105,7 @@ impl Meters {
         self.vad += (m.vad.load() - self.vad) * (dt * 10.0).min(1.0);
         self.gate_db = m.gate_level_db.load();
         self.gate_open = m.gate_open.load(Ordering::Relaxed);
+        self.compressor_db = m.compressor_db.take().max(self.compressor_db - 12.0 * dt);
     }
 
     fn reset(&mut self) {
@@ -117,6 +119,7 @@ impl Meters {
             || self.input_hold > 0.01
             || self.output_hold > 0.01
             || self.vad > 0.02
+            || self.compressor_db > 0.05
     }
 }
 
@@ -367,6 +370,7 @@ impl eframe::App for App {
                         ui.add_space(12.0);
                         // Side by side at the same height, whichever needs more.
                         let min_h = self.bottom_cards_h;
+                        let width = ui.available_width();
                         let needed = ui.columns(2, |cols| {
                             let a = self.suppression_card(&mut cols[0], &snap, min_h);
                             let b = self.gate_card(&mut cols[1], &snap, min_h);
@@ -376,6 +380,12 @@ impl eframe::App for App {
                             self.bottom_cards_h = needed;
                             ctx.request_repaint();
                         }
+                        ui.add_space(12.0);
+                        // The columns above can widen the region by a few pixels.
+                        ui.scope(|ui| {
+                            ui.set_max_width(width);
+                            self.compressor_card(ui, &snap);
+                        });
                     });
             });
 
@@ -593,6 +603,9 @@ impl App {
                 }
                 if s.sound.noise_gate_db > GATE_OFF_DB {
                     chain.push("Gate".into());
+                }
+                if s.sound.compressor {
+                    chain.push("Comp".into());
                 }
                 let text = if chain.is_empty() {
                     tr("Chain_Passthrough")
@@ -875,7 +888,7 @@ impl App {
             }
             for p in &snap.presets {
                 let id = PresetId::User(p.name.clone());
-                let summary = preset_summary(&p.to_sound(&snap.settings.sound));
+                let summary = preset_summary(p, &snap.settings.sound);
                 if let Some(action) = preset_row(
                     ui,
                     &p.name,
@@ -908,7 +921,7 @@ impl App {
             ui.label(faint(tr("Presets_Builtin")));
             for (bid, key, p) in builtin_presets() {
                 let id = PresetId::Builtin(bid);
-                let summary = preset_summary(&p.to_sound(&snap.settings.sound));
+                let summary = preset_summary(&p, &snap.settings.sound);
                 if let Some(RowAction::Apply) = preset_row(
                     ui,
                     &tr(key),
@@ -937,13 +950,18 @@ impl App {
     }
 }
 
-fn preset_summary(s: &Sound) -> String {
+fn preset_summary(p: &Preset, current: &Sound) -> String {
+    let s = &p.to_sound(current);
     let mut parts = vec![format_db(s.gain_db)];
     if s.mode == EqMode::Equalizer && !s.bands.is_empty() {
         parts.push(format!("EQ ×{}", s.bands.len()));
     }
     if s.noise_gate_db > GATE_OFF_DB {
         parts.push(format!("Gate {:.0} dB", s.noise_gate_db));
+    }
+    // Only where the preset sets it; older presets leave the compressor alone.
+    if p.compressor == Some(true) {
+        parts.push(format!("Comp {:.0} %", s.compressor_amount * 100.0));
     }
     parts.join(" · ")
 }
@@ -1121,7 +1139,7 @@ impl App {
                 });
             });
 
-            let graph_h = (avail - 360.0).clamp(220.0, 460.0);
+            let graph_h = (avail - 440.0).clamp(220.0, 460.0);
             let spectrum = matches!(snap.status, EngineStatus::Running { .. })
                 .then_some(self.spectrum.as_slice());
             if let Some(new) = self.graph.show(
@@ -1410,6 +1428,79 @@ impl App {
             });
         })
         .1
+    }
+
+    /// One row: the card sits under the others, and a taller one would push
+    /// the EQ graph down to its minimum height.
+    fn compressor_card(&mut self, ui: &mut Ui, snap: &Snapshot) {
+        let s = &snap.settings.sound;
+        let reduction = if s.compressor && matches!(snap.status, EngineStatus::Running { .. }) {
+            self.meters.compressor_db
+        } else {
+            0.0
+        };
+        card(ui, |ui| {
+            ui.horizontal(|ui| {
+                ui.horizontal(|ui| {
+                    section_title(ui, icon::ARROWS_IN_LINE_VERTICAL, &tr("Group_Compressor"))
+                })
+                .response
+                .on_hover_text(tr("Help_Compressor"));
+                ui.add_space(12.0);
+                ui.add_enabled_ui(s.compressor, |ui| {
+                    let (strength, reduced) = (tr("Label_Strength"), tr("Label_Reduction"));
+                    let text_w = |ui: &Ui, t: &str| {
+                        ui.painter()
+                            .layout_no_wrap(t.to_string(), font(12.0), TEXT_DIM)
+                            .size()
+                            .x
+                    };
+                    let gap = ui.spacing().item_spacing.x;
+                    // Slider value box, the dB readout and the switch.
+                    let fixed = text_w(ui, &strength)
+                        + text_w(ui, &reduced)
+                        + 64.0
+                        + 56.0
+                        + 48.0
+                        + 16.0
+                        + gap * 6.0;
+                    let flexible = ui.available_width() - fixed;
+                    // The bar is the first thing to go in a narrow window.
+                    let meter_w = if flexible >= 180.0 {
+                        flexible * 0.4
+                    } else {
+                        0.0
+                    };
+                    ui.label(dim(strength));
+                    let mut v = s.compressor_amount * 100.0;
+                    ui.spacing_mut().slider_width = (flexible - meter_w).max(60.0);
+                    if ui
+                        .add(
+                            egui::Slider::new(&mut v, 0.0..=100.0)
+                                .suffix(" %")
+                                .fixed_decimals(0),
+                        )
+                        .changed()
+                    {
+                        lock(&self.ctrl).edit_sound(|x| x.compressor_amount = v / 100.0);
+                    }
+                    ui.add_space(16.0);
+                    ui.label(dim(reduced));
+                    if meter_w > 0.0 {
+                        let (rect, _) = ui.allocate_exact_size(vec2(meter_w, 6.0), Sense::hover());
+                        // Full bar at 24 dB; kept in the meter's green range.
+                        paint_meter(ui, rect, reduction / 24.0 * 0.75, 0.0, false);
+                    }
+                    ui.label(dim(format!("−{reduction:.1} dB")));
+                });
+                ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                    let mut on = s.compressor;
+                    if toggle(ui, &mut on).changed() {
+                        lock(&self.ctrl).edit_sound(|x| x.compressor = on);
+                    }
+                });
+            });
+        });
     }
 }
 

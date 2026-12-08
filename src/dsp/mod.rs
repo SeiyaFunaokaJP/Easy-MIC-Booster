@@ -1,5 +1,5 @@
 //! The processing chain. Runs on the capture thread in 480-sample blocks at
-//! 48 kHz mono: noise suppression → EQ → gain → noise gate → limiter.
+//! 48 kHz mono: noise suppression → EQ → gain → noise gate → compressor → limiter.
 
 pub mod biquad;
 #[cfg(deepfilter)]
@@ -19,7 +19,7 @@ use realfft::{RealFftPlanner, RealToComplex};
 use crate::config::{EqBand, NoiseMethod, MAX_EQ_POINTS};
 use biquad::{Biquad, Coeffs};
 use denoise::Denoiser;
-use dynamics::{db_to_lin, Limiter, NoiseGate};
+use dynamics::{db_to_lin, Compressor, Limiter, NoiseGate};
 
 pub const SAMPLE_RATE: u32 = 48_000;
 pub const BLOCK: usize = denoise::FRAME;
@@ -35,6 +35,8 @@ pub struct DspParams {
     pub suppression_strength: f32,
     pub suppression_method: NoiseMethod,
     pub gate_db: f32,
+    /// Compressor amount (0..1); `None` while it is off.
+    pub compressor: Option<f32>,
     pub limiter_ceiling_db: f32,
 }
 
@@ -48,6 +50,7 @@ impl Default for DspParams {
             suppression_strength: 1.0,
             suppression_method: NoiseMethod::Standard,
             gate_db: dynamics::GATE_OFF_DB,
+            compressor: None,
             limiter_ceiling_db: -1.0,
         }
     }
@@ -88,6 +91,8 @@ pub struct Meters {
     /// Noise gate detector level (dBFS, post-gain).
     pub gate_level_db: AtomicF32,
     pub gate_open: AtomicBool,
+    /// Deepest compressor gain reduction since last read (dB).
+    pub compressor_db: AtomicF32,
     /// Smallest limiter gain since last read (1.0 = idle).
     pub limiter_gain: AtomicF32,
     /// Speech probability from the noise suppressor.
@@ -205,6 +210,7 @@ pub struct Processor {
     gain: f32,
     denoiser: Denoiser,
     gate: NoiseGate,
+    compressor: Compressor,
     limiter: Limiter,
     spectrum: SpectrumTap,
 }
@@ -222,6 +228,7 @@ impl Processor {
             gain: 1.0,
             denoiser: Denoiser::default(),
             gate: NoiseGate::new(sr),
+            compressor: Compressor::new(sr),
             limiter: Limiter::new(sr),
             spectrum: SpectrumTap::new(),
         };
@@ -305,6 +312,9 @@ impl Processor {
         let open = self.gate.process(block, self.params.gate_db);
         m.gate_open.store(open, Ordering::Relaxed);
         m.gate_level_db.store(self.gate.level_db());
+
+        let reduction = self.compressor.process(block, self.params.compressor);
+        m.compressor_db.fetch_max(reduction);
 
         let lg = self.limiter.process(block, self.params.limiter_ceiling_db);
         m.limiter_gain.fetch_min(lg);

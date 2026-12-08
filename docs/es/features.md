@@ -26,6 +26,7 @@ nav_order: 2
 | **Sonido** | Ganancia, modo Simple / Ecualizador y el gráfico de EQ con un espectro en tiempo real |
 | **Supresión de ruido** | Activación/desactivación, método e intensidad |
 | **Puerta de ruido** | Activación/desactivación y el umbral |
+| **Compresor** | Activación/desactivación y la intensidad |
 
 **BOOST ON** activa o desactiva la ganancia y el EQ. Mientras está desactivado, el micrófono pasa con su nivel original; la supresión de ruido y la puerta de ruido siguen funcionando como estén configuradas.
 
@@ -34,7 +35,7 @@ nav_order: 2
 El audio pasa por los efectos en este orden:
 
 ```
-Entrada → Supresión de ruido → Ecualizador → Ganancia → Puerta de ruido → Limitador → Salida
+Entrada → Supresión de ruido → Ecualizador → Ganancia → Puerta de ruido → Compresor → Limitador → Salida
 ```
 
 La cadena funciona internamente a 48 kHz mono (el formato que esperan los supresores de ruido), por lo que una entrada
@@ -107,13 +108,21 @@ Silencia el micrófono mientras su nivel se mantiene por debajo de un umbral, de
 - Actívela con el interruptor y luego **arrastre el marcador** del medidor justo por encima de su ruido de fondo (o haga clic donde deba ir).
 - El medidor muestra el nivel después de la ganancia; la etiqueta indica **Pasando** mientras se le oye y **Silenciado** mientras la puerta está cerrada.
 
+## Compresor {#compressor}
+
+Iguala el volumen de su voz: sube las partes débiles y atenúa las fuertes, para que quienes le escuchan no tengan que ajustar el volumen continuamente.
+
+- Actívelo con el interruptor y ajuste la **Intensidad**. Cuanto mayor sea la intensidad, más uniforme será el nivel.
+- **Reducción** muestra cuánto se atenúan las partes fuertes.
+- El compresor actúa después de la puerta de ruido, por lo que no sube el ruido de fondo que la puerta ha silenciado.
+
 ## Limitador {#limiter}
 
 Siempre activo al final de la cadena. Mantiene los picos de salida por debajo del **Techo de salida** (Ajustes, predeterminado −1.0 dBFS), para que un sonido fuerte repentino nunca sature. Mientras reduce el nivel, el medidor de salida se pone rojo y aparece *Limitador: −x dB* debajo.
 
 ## Preajustes {#presets}
 
-Un preajuste guarda la ganancia, el modo y los puntos de EQ, la supresión de ruido (activación, método, intensidad) y la puerta de ruido.
+Un preajuste guarda la ganancia, el modo y los puntos de EQ, la supresión de ruido (activación, método, intensidad), la puerta de ruido y el compresor.
 
 | Acción | Cómo |
 |:-------|:----|

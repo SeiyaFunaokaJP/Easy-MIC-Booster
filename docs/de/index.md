@@ -11,7 +11,7 @@ has_toc: false
 Mikrofonverstärkung & hochwertige Audioverarbeitung für Windows.
 {: .fs-6 .fw-300 }
 
-Nimmt Ihr Mikrofon auf, bereinigt und verstärkt es – Rauschunterdrückung, Equalizer, Verstärkung, Noise Gate und Limiter – und leitet das Ergebnis an ein virtuelles Audiogerät wie VB-CABLE weiter, sodass jede App die bearbeitete Stimme hört.
+Nimmt Ihr Mikrofon auf, bereinigt und verstärkt es – Rauschunterdrückung, Equalizer, Verstärkung, Noise Gate, Kompressor und Limiter – und leitet das Ergebnis an ein virtuelles Audiogerät wie VB-CABLE weiter, sodass jede App die bearbeitete Stimme hört.
 
 [Loslegen](user-guide){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
 [Download](https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/releases/latest){: .btn .fs-5 .mb-4 .mb-md-0 .mr-2 }
@@ -27,6 +27,7 @@ Nimmt Ihr Mikrofon auf, bereinigt und verstärkt es – Rauschunterdrückung, Eq
 - **Rauschunterdrückung** -- entfernt Lüfter, Tastenanschläge und Raumgeräusche auch während Sie sprechen; wählen Sie Leicht, Standard (RNNoise) oder Hohe Qualität (DeepFilterNet3)
 - **Parametrischer Equalizer** -- formen Sie Ihren Klang auf einem Diagramm mit Live-Spektrum
 - **Noise Gate** -- schaltet das Mikrofon zwischen Sätzen stumm, für völlig stille Pausen
+- **Kompressor** -- gleicht die Lautstärke aus: Leises wird lauter, Lautes leiser
 - **Limiter** -- hält Spitzen unter einer Obergrenze, damit plötzliche laute Geräusche nie übersteuern
 - **Presets & Geräteprofile** -- wechseln Sie Klänge und Mikrofon-/Ausgangspaare mit einem Klick
 - **Steuerung über den Infobereich** -- läuft im Infobereich weiter; Boost, Presets und Geräte sind nur einen Rechtsklick entfernt
@@ -41,7 +42,7 @@ Mikrofon
 Aufnahme (WASAPI unter Windows)
     │
     ▼
-Rauschunterdrückung → Equalizer → Verstärkung → Noise Gate → Limiter
+Rauschunterdrückung → Equalizer → Verstärkung → Noise Gate → Kompressor → Limiter
     │
     ▼
 Virtuelles Audiogerät (z. B. CABLE Input)

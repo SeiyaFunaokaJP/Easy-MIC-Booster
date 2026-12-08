@@ -172,6 +172,7 @@ impl Controller {
             suppression_strength: s.sound.suppression_strength,
             suppression_method: s.sound.suppression_method.effective(),
             gate_db: s.sound.noise_gate_db,
+            compressor: s.sound.compressor.then_some(s.sound.compressor_amount),
             limiter_ceiling_db: s.limiter_ceiling_db,
         });
     }
@@ -194,6 +195,7 @@ impl Controller {
         let s = &mut self.settings.sound;
         s.gain_db = s.gain_db.clamp(-30.0, max);
         s.suppression_strength = s.suppression_strength.clamp(0.0, 1.0);
+        s.compressor_amount = s.compressor_amount.clamp(0.0, 1.0);
         s.noise_gate_db = s
             .noise_gate_db
             .clamp(crate::dsp::dynamics::GATE_OFF_DB, 0.0);

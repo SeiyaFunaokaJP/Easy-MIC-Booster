@@ -26,6 +26,7 @@ nav_order: 2
 | **Son** | Gain, mode Simple / Égaliseur et graphe d'EQ avec spectre en direct |
 | **Suppression de bruit** | Activation, méthode et intensité |
 | **Noise gate** | Activation et seuil |
+| **Compresseur** | Activation et intensité |
 
 **BOOST ON** active ou désactive le gain et l'EQ. Lorsqu'il est désactivé, le microphone passe à son niveau d'origine ; la suppression de bruit et le noise gate continuent de fonctionner selon leurs réglages.
 
@@ -34,7 +35,7 @@ nav_order: 2
 L'audio traverse les effets dans cet ordre :
 
 ```
-Entrée → Suppression de bruit → Égaliseur → Gain → Noise gate → Limiteur → Sortie
+Entrée → Suppression de bruit → Égaliseur → Gain → Noise gate → Compresseur → Limiteur → Sortie
 ```
 
 La chaîne fonctionne en interne à 48 kHz mono (le format attendu par les suppresseurs de bruit) :
@@ -107,13 +108,21 @@ Coupe le microphone tant que son niveau reste sous un seuil, afin que les pauses
 - Activez-le avec l'interrupteur, puis **faites glisser le repère** sur le vumètre juste au-dessus de votre bruit de fond (ou cliquez à l'endroit voulu).
 - Le vumètre affiche le niveau après gain ; le badge indique **Passe** lorsque l'on vous entend et **Coupé** lorsque le gate est fermé.
 
+## Compresseur {#compressor}
+
+Uniformise le volume de votre voix : renforce les passages faibles et atténue les passages forts, pour que vos interlocuteurs n'aient pas à ajuster sans cesse leur volume.
+
+- Activez-le avec l'interrupteur, puis réglez l'**Intensité**. Plus elle est élevée, plus le niveau est régulier.
+- **Réduction** indique de combien les passages forts sont atténués.
+- Le compresseur agit après le noise gate : il ne remonte donc pas le bruit de fond que le gate a coupé.
+
 ## Limiteur {#limiter}
 
 Toujours actif en fin de chaîne. Il maintient les crêtes de sortie sous le **Plafond de sortie** (Paramètres, par défaut −1.0 dBFS), afin qu'un son fort et soudain ne sature jamais. Pendant qu'il réduit le niveau, le vumètre de sortie passe au rouge et *Limiteur : −x dB* s'affiche en dessous.
 
 ## Préréglages {#presets}
 
-Un préréglage enregistre le gain, le mode et les points d'EQ, la suppression de bruit (activation, méthode, intensité) et le noise gate.
+Un préréglage enregistre le gain, le mode et les points d'EQ, la suppression de bruit (activation, méthode, intensité), le noise gate et le compresseur.
 
 | Action | Comment |
 |:-------|:--------|
