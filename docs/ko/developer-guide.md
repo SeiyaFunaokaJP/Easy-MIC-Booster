@@ -151,7 +151,7 @@ cargo install --locked cargo-about
 
 ## 문서 사이트 {#documentation-site}
 
-이 사이트는 [Jekyll](https://jekyllrb.com/)과 [just-the-docs](https://just-the-docs.com/) 원격 테마로 만들어졌습니다. GitHub Pages가 `master` 브랜치의 `docs/` 디렉터리에서 직접 렌더링합니다.
+이 사이트는 [Jekyll](https://jekyllrb.com/)과 [just-the-docs](https://just-the-docs.com/) 원격 테마로 만들어졌습니다. GitHub Pages가 `main` 브랜치의 `docs/` 디렉터리에서 직접 렌더링합니다.
 
 ### 로컬 미리보기 {#local-preview}
 
@@ -189,9 +189,9 @@ bundle exec jekyll serve
 
 ## 기여 {#contributing}
 
-개발 워크플로(포크, 풀 리퀘스트 등)는 [CONTRIBUTING.md](https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/blob/master/CONTRIBUTING.md)를 참고하세요.
+개발 워크플로(포크, 풀 리퀘스트 등)는 [CONTRIBUTING.md](https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/blob/main/CONTRIBUTING.md)를 참고하세요.
 
 ## 라이선스 {#license}
 
-[MIT License](https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/blob/master/LICENSE-MIT) 또는
-[Apache License, Version 2.0](https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/blob/master/LICENSE-APACHE) 중 원하는 쪽을 선택할 수 있는 이중 라이선스입니다.
+[MIT License](https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/blob/main/LICENSE-MIT) 또는
+[Apache License, Version 2.0](https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/blob/main/LICENSE-APACHE) 중 원하는 쪽을 선택할 수 있는 이중 라이선스입니다.

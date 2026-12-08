@@ -13,7 +13,7 @@ color_scheme: dark
 nav_sort: case_insensitive
 
 footer_content: >-
-  Easy MIC Booster is dual-licensed under the <a href="https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/blob/master/LICENSE-MIT">MIT License</a> or the <a href="https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/blob/master/LICENSE-APACHE">Apache License 2.0</a>.
+  Easy MIC Booster is dual-licensed under the <a href="https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/blob/main/LICENSE-MIT">MIT License</a> or the <a href="https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/blob/main/LICENSE-APACHE">Apache License 2.0</a>.
 
 # Style the {: .note } / {: .warning } callouts used throughout the docs
 callouts:

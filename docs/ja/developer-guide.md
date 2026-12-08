@@ -151,7 +151,7 @@ cargo install --locked cargo-about
 
 ## ドキュメントサイト {#documentation-site}
 
-このサイトは [Jekyll](https://jekyllrb.com/) と [just-the-docs](https://just-the-docs.com/) リモートテーマで構築されています。GitHub Pages が `master` ブランチの `docs/` ディレクトリから直接レンダリングします。
+このサイトは [Jekyll](https://jekyllrb.com/) と [just-the-docs](https://just-the-docs.com/) リモートテーマで構築されています。GitHub Pages が `main` ブランチの `docs/` ディレクトリから直接レンダリングします。
 
 ### ローカルプレビュー {#local-preview}
 
@@ -189,9 +189,9 @@ bundle exec jekyll serve
 
 ## コントリビュート {#contributing}
 
-開発の流れ（フォーク、プルリクエストなど）については [CONTRIBUTING.md](https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/blob/master/CONTRIBUTING.md) を参照してください。
+開発の流れ（フォーク、プルリクエストなど）については [CONTRIBUTING.md](https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/blob/main/CONTRIBUTING.md) を参照してください。
 
 ## ライセンス {#license}
 
-[MIT License](https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/blob/master/LICENSE-MIT) または
-[Apache License, Version 2.0](https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/blob/master/LICENSE-APACHE) のいずれかを選択できるデュアルライセンスです。
+[MIT License](https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/blob/main/LICENSE-MIT) または
+[Apache License, Version 2.0](https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/blob/main/LICENSE-APACHE) のいずれかを選択できるデュアルライセンスです。

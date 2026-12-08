@@ -150,7 +150,7 @@ cargo install --locked cargo-about
 
 ## Documentation Site
 
-This site is built with [Jekyll](https://jekyllrb.com/) using the [just-the-docs](https://just-the-docs.com/) remote theme. GitHub Pages renders it directly from the `docs/` directory on the `master` branch.
+This site is built with [Jekyll](https://jekyllrb.com/) using the [just-the-docs](https://just-the-docs.com/) remote theme. GitHub Pages renders it directly from the `docs/` directory on the `main` branch.
 
 ### Local Preview
 
@@ -191,9 +191,9 @@ reader on the same section.
 
 ## Contributing
 
-See [CONTRIBUTING.md](https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/blob/master/CONTRIBUTING.md) for the development workflow (forks, pull requests, etc.).
+See [CONTRIBUTING.md](https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/blob/main/CONTRIBUTING.md) for the development workflow (forks, pull requests, etc.).
 
 ## License
 
-Dual-licensed under the [MIT License](https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/blob/master/LICENSE-MIT) or the
-[Apache License, Version 2.0](https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/blob/master/LICENSE-APACHE), at your option.
+Dual-licensed under the [MIT License](https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/blob/main/LICENSE-MIT) or the
+[Apache License, Version 2.0](https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/blob/main/LICENSE-APACHE), at your option.

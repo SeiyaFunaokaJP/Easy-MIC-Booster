@@ -131,7 +131,7 @@ cargo install --locked cargo-about
 
 ## 文档站点 {#documentation-site}
 
-本站点使用 [Jekyll](https://jekyllrb.com/) 和 [just-the-docs](https://just-the-docs.com/) 远程主题构建。GitHub Pages 直接从 `master` 分支的 `docs/` 目录渲染。
+本站点使用 [Jekyll](https://jekyllrb.com/) 和 [just-the-docs](https://just-the-docs.com/) 远程主题构建。GitHub Pages 直接从 `main` 分支的 `docs/` 目录渲染。
 
 ### 本地预览 {#local-preview}
 
@@ -163,8 +163,8 @@ bundle exec jekyll serve
 
 ## 参与贡献 {#contributing}
 
-开发流程（fork、pull request 等）请参阅 [CONTRIBUTING.md](https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/blob/master/CONTRIBUTING.md)。
+开发流程（fork、pull request 等）请参阅 [CONTRIBUTING.md](https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/blob/main/CONTRIBUTING.md)。
 
 ## 许可证 {#license}
 
-采用 [MIT License](https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/blob/master/LICENSE-MIT) 或 [Apache License, Version 2.0](https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/blob/master/LICENSE-APACHE) 双重许可，可任选其一。
+采用 [MIT License](https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/blob/main/LICENSE-MIT) 或 [Apache License, Version 2.0](https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster/blob/main/LICENSE-APACHE) 双重许可，可任选其一。
