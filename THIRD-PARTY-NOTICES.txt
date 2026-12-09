@@ -5658,7 +5658,7 @@ SOFTWARE.
 MIT License
 --------------------------------------------------------------------------------
 Used by:
-  easy-mic-booster 2.0.1 (https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster)
+  easy-mic-booster 2.0.2 (https://github.com/SeiyaFunaokaJP/Easy-MIC-Booster)
 
 MIT License
 
